@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة التحكم</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<h1>لوحة التحكم</h1>
+
+<!-- المواد -->
+<div class="box">
+  <h2>إدارة المواد</h2>
+
+  <input id="course_code" placeholder="رمز المادة">
+  <input id="course_name" placeholder="اسم المادة">
+
+  <button onclick="addCourse()">إضافة مادة</button>
+
+  <div id="coursesList"></div>
+</div>
+
+<!-- الدكاترة -->
+<div class="box">
+  <h2>إدارة الدكاترة</h2>
+
+  <input id="instructor_name" placeholder="اسم الدكتور">
+
+  <button onclick="addInstructor()">إضافة دكتور</button>
+
+  <div id="instructorsList"></div>
+</div>
+
+<!-- إضافة محاضرة -->
+<div class="box">
+  <h2>إضافة محاضرة</h2>
+
+  <select id="day">
+    <option value="0">الأحد</option>
+    <option value="1">الاثنين</option>
+    <option value="2">الثلاثاء</option>
+    <option value="3">الأربعاء</option>
+    <option value="4">الخميس</option>
+  </select>
+
+  <select id="period">
+    <option value="1">08:00 - 09:40</option>
+    <option value="2">10:00 - 11:40</option>
+    <option value="3">12:30 - 14:00</option>
+  </select>
+
+  <select id="room_id">
+    <option value="1">A101</option>
+    <option value="2">A102</option>
+    <option value="3">A103</option>
+    <option value="4">A104</option>
+    <option value="5">A105</option>
+    <option value="6">B201</option>
+    <option value="7">B202</option>
+    <option value="8">B203</option>
+    <option value="9">B204</option>
+    <option value="10">B205</option>
+  </select>
+
+  <select id="course_id"></select>
+  <select id="instructor_id"></select>
+
+  <button onclick="addLecture()">إضافة المحاضرة</button>
+</div>
+<div class="box">
+    <h2>محاضرات الأسبوع</h2>
+  
+    <button onclick="loadLectures()">تحديث القائمة</button>
+  
+    <table>
+      <thead>
+        <tr>
+          <th>اليوم</th>
+          <th>القاعة</th>
+          <th>المادة</th>
+          <th>الدكتور</th>
+          <th>الوقت</th>
+          <th>حذف</th>
+        </tr>
+      </thead>
+      <tbody id="lecturesTable"></tbody>
+    </table>
+  </div>
+<script src="admin.js"></script>
+
+</body>
+</html>
